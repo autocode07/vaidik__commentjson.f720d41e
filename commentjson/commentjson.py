@@ -186,7 +186,7 @@ def loads(text, *args, **kwargs):
 
 
 def dumps(obj, **kwargs):
-    ''' Serialize `obj` to a JSON formatted `str`. Accepts the same arguments
+    """ Serialize `obj` to a JSON formatted `str`. Accepts the same arguments
     as `json` module in stdlib.
 
     :param obj: a JSON serializable Python object.
@@ -194,9 +194,11 @@ def dumps(obj, **kwargs):
                    2/library/json.html#json.dumps>`_ accepts.
     :raises: commentjson.JSONLibraryException
     :returns str: serialized string.
-    '''
-
-    return json.dumps(obj, **kwargs)
+    """
+    try:
+        return json.dumps(obj, **kwargs)
+    except Exception as e:
+        raise JSONLibraryException(e)
 
 
 def load(fp, **kwargs):
