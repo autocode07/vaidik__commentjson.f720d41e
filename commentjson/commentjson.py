@@ -176,12 +176,6 @@ def loads(text, *args, **kwargs):
     if isinstance(text, (bytes, bytearray)):
         text = text.decode(detect_encoding(text), 'surrogatepass')
 
-    try:
-        parsed = _remove_trailing_commas(parser.parse(text))
-        final_text = serializer.reconstruct(parsed)
-    except lark.exceptions.UnexpectedCharacters:
-        raise ValueError('Unable to parse text', text)
-
     return json.loads(final_text, *args, **kwargs)
 
 
