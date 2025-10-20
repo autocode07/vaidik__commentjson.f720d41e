@@ -59,12 +59,11 @@ serializer = Reconstructor(parser)
 
 
 def detect_encoding(b):
-    '''
+    """
     Taken from `json` package in CPython 3.7.
 
     Source can be found at https://bit.ly/2OHqCIK.
-    '''
-
+    """
     bstartswith = b.startswith
     if bstartswith((codecs.BOM_UTF32_BE, codecs.BOM_UTF32_LE)):
         return 'utf-32'
@@ -80,15 +79,12 @@ def detect_encoding(b):
             return 'utf-16-be' if b[1] else 'utf-32-be'
         if not b[1]:
             # XX 00 00 00 - utf-32-le
-            # XX 00 00 XX - utf-16-le
-            # XX 00 XX -- - utf-16-le
-            return 'utf-16-le' if b[2] or b[3] else 'utf-32-le'
+            # XX 00 XX XX - utf-16-le
+            return 'utf-32-le' if not b[2] and not b[3] else 'utf-16-le'
     elif len(b) == 2:
         if not b[0]:
-            # 00 XX - utf-16-be
             return 'utf-16-be'
         if not b[1]:
-            # XX 00 - utf-16-le
             return 'utf-16-le'
     # default
     return 'utf-8'
