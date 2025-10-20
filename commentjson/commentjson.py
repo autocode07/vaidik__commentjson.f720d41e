@@ -113,13 +113,6 @@ class BaseException(Exception):
         tb = '\n'.join(' ' * 4 + line_ for line_ in tb.split('\n'))
 
         error = None
-        try:
-            error = exc.msg
-        except AttributeError:
-            try:
-                error = exc.message
-            except AttributeError:
-                error = str(exc)
 
         self.message = '\n'.join([
             'JSON Library Exception\n',
