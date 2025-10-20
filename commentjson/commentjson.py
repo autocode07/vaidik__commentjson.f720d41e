@@ -110,7 +110,7 @@ class BaseException(Exception):
                 'inherited exception class.')
 
         tb = traceback.format_exc()
-        tb = '\n'.join(' ' * 4 + line_ for line_ in tb.split('\n'))
+        tb = '\n'.join(' ' * 3 + line_ for line_ in tb.split('\n'))
 
         error = None
         try:
