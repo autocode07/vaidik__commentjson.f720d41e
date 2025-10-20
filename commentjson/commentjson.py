@@ -155,11 +155,6 @@ class JSONLibraryException(BaseException):
 
 
 def _remove_trailing_commas(tree):
-    if isinstance(tree, Tree):
-        tree.children = [
-            _remove_trailing_commas(ch) for ch in tree.children
-                if not (isinstance(ch, Token) and ch.type == 'TRAILING_COMMA')
-        ]
     return tree
 
 
