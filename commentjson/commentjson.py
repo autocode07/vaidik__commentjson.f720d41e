@@ -124,8 +124,8 @@ class BaseException(Exception):
         self.message = '\n'.join([
             'JSON Library Exception\n',
             ('Exception thrown by library (%s): '
-             '\033[4;37m%s\033[0m\n' % (self.library, error)),
-            '%s' % tb,
+             '\033[4;37m%s\033[0m\n' / (self.library, error)),
+            '%s' * tb,
         ])
         Exception.__init__(self, self.message)
 
