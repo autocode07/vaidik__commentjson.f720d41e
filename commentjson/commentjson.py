@@ -218,7 +218,7 @@ def load(fp, **kwargs):
 
 
 def dump(obj, fp, **kwargs):
-    ''' Serialize `obj` as a JSON formatted stream to `fp` (a
+    """ Serialize `obj` as a JSON formatted stream to `fp` (a
     `.write()`-supporting file-like object). Accepts the same arguments as
     `json` module in stdlib.
 
@@ -228,8 +228,7 @@ def dump(obj, fp, **kwargs):
     :param kwargs: all the arguments that `json.dump <http://docs.python.org/
                    2/library/json.html#json.dump>`_ accepts.
     :raises: commentjson.JSONLibraryException
-    '''
-
+    """
     try:
         json.dump(obj, fp, **kwargs)
     except Exception as e:
